@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Payroll Calculator</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+  .container {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    max-width: 420px;
+    width: 100%;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #5a2d82;
+  }
+  label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #5a2d82;
+  }
+  input[type=text],
+  input[type=number] {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    margin-top: 0.3rem;
+    border: 2px solid #d6d6d6;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  input[type=text]:focus,
+  input[type=number]:focus {
+    border-color: #764ba2;
+    outline: none;
+  }
+  button {
+    margin-top: 2rem;
+    width: 100%;
+    background: #764ba2;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(118,75,162,0.4);
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #5a2d82;
+  }
+  #result {
+    margin-top: 2rem;
+    background: #f4f0fa;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: inset 0 0 15px #d9c6f2;
+    font-weight: 600;
+    color: #4b367c;
+    line-height: 1.5;
+  }
+  #result p {
+    margin: 0.6rem 0;
+  }
+  hr {
+    margin: 1rem 0;
+    border: none;
+    border-top: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Payroll Calculator</h1>
+  <form id="payrollForm">
+    <label for="empName">Employee Name</label>
+    <input type="text" id="empName" required />
+
+    <label for="empId">Employee ID</label>
+    <input type="text" id="empId" required />
+
+    <label for="designation">Designation</label>
+    <input type="text" id="designation" required />
+
+    <label for="department">Department</label>
+    <input type="text" id="department" required />
+
+    <label for="bp">Basic Pay (BP)</label>
+    <input type="number" id="bp" min="0" required />
+
+    <label for="da">Dearness Allowance (DA)</label>
+    <input type="number" id="da" min="0" required />
+
+    <label for="hra">House Rent Allowance (HRA)</label>
+    <input type="number" id="hra" min="0" required />
+
+    <label for="ma">Medical Allowance (MA)</label>
+    <input type="number" id="ma" min="0" required />
+
+    <label for="gp">Gross Pay (GP)</label>
+    <input type="number" id="gp" min="0" required />
+
+    <label for="it">Income Tax (IT)</label>
+    <input type="number" id="it" min="0" required />
+
+    <label for="pf">Provident Fund (PF)</label>
+    <input type="number" id="pf" min="0" required />
+
+    <button type="submit">Calculate Net Pay</button>
+  </form>
+
+  <div id="result" style="display:none;"></div>
+</div>
+
+<script>
+  document.getElementById('payrollForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const getVal = id => document.getElementById(id).value.trim();
+    const empName = getVal('empName');
+    const empId = getVal('empId');
+    const designation = getVal('designation');
+    const department = getVal('department');
+
+    const bp = parseFloat(getVal('bp'));
+    const da = parseFloat(getVal('da'));
+    const hra = parseFloat(getVal('hra'));
+    const ma = parseFloat(getVal('ma'));
+    const gp = parseFloat(getVal('gp'));
+    const it = parseFloat(getVal('it'));
+    const pf = parseFloat(getVal('pf'));
+
+    const np = gp - (it + pf);
+
+    const res = `
+      <p><strong>Employee Name:</strong> ${empName}</p>
+      <p><strong>Employee ID:</strong> ${empId}</p>
+      <p><strong>Designation:</strong> ${designation}</p>
+      <p><strong>Department:</strong> ${department}</p>
+      <hr/>
+      <p><strong>Basic Pay (BP):</strong> ₹${bp.toFixed(2)}</p>
+      <p><strong>Dearness Allowance (DA):</strong> ₹${da.toFixed(2)}</p>
+      <p><strong>House Rent Allowance (HRA):</strong> ₹${hra.toFixed(2)}</p>
+      <p><strong>Medical Allowance (MA):</strong> ₹${ma.toFixed(2)}</p>
+      <p><strong>Gross Pay (GP):</strong> ₹${gp.toFixed(2)}</p>
+      <p><strong>Income Tax (IT):</strong> ₹${it.toFixed(2)}</p>
+      <p><strong>Provident Fund (PF):</strong> ₹${pf.toFixed(2)}</p>
+      <hr/>
+      <p><strong>Net Pay (NP):</strong> ₹${np.toFixed(2)}</p>
+    `;
+
+    const resultDiv = document.getElementById('result');
+    resultDiv.innerHTML = res;
+    resultDiv.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
